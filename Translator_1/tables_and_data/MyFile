@@ -1,0 +1,122 @@
+class TestProgram {
+    public static void main(String[] args) {
+        // Объявление переменных разных типов
+        int a, b, c;
+        float d[3][4], e[78];
+        char ch;
+        String str;
+
+        // Числовые константы
+        int x = 12345;           // целое число
+        float f1 = 123.45;        // фиксированная точка
+        float f2 = .25;           // без целой части
+        float f3 = 25.;           // без дробной части
+        float f4 = 1.23e-25;      // экспонента с минусом
+        float f5 = 1.23e+25;      // экспонента с плюсом
+        float f6 = 1.23e2;        // экспонента без знака
+        float f7 = 1E-78;         // заглавная E
+        float f8 = 118;           // целое как float
+        float f9 = 1e67;          // без точки
+
+        // Символьные и строковые константы
+        ch = 'a';                  // символ в апострофах
+        str = "acb 12_& ?tu";      // строка в кавычках
+
+        // Массивы и элементы массивов
+        int[] arr = new int[10];
+        arr[0] = 42;               // обращение по индексу
+        int index = 5;
+        arr[index + 3] = 100;      // выражение в индексе
+        d[0][1] = f1 + f2;         // двумерный массив
+
+        // Арифметические операции
+        a = 10;
+        b = 3;
+        c = a + b;                  // сложение
+        c = a - b;                  // вычитание
+        c = a * b;                  // умножение
+        c = a / b;                  // деление
+        c = a % b;                  // остаток от деления
+
+        // Операции сравнения
+        boolean cmp1 = a < b;        // меньше
+        boolean cmp2 = a > b;        // больше
+        boolean cmp3 = a == b;       // равно
+        boolean cmp4 = a != b;       // не равно
+        boolean cmp5 = a <= b;       // меньше или равно
+        boolean cmp6 = a >= b;       // больше или равно
+
+        // Присваивание
+        x = a + b * c - d[0][1];     // сложное выражение
+        arr[2] = x;                  // присваивание элементу массива
+
+        // Условный оператор
+        if (a > b) {
+            System.out.println("a больше b");
+            x = a;
+        }
+
+        if (a < b) {
+            System.out.println("a меньше b");
+        } else {
+            System.out.println("a не меньше b");
+            x = b;
+        }
+
+        // Цикл с предусловием
+        int i = 0;
+        while (i <= 3) {
+            System.out.println(i);
+            i = i + 1;
+        }
+
+        // Вложенные блоки
+        {
+            int localVar = 42;
+            {
+                char localChar = 'z';
+                System.out.println(localChar);
+            }
+            // localChar здесь недоступна
+        }
+
+        // Обращение к функции пользователя
+        int result = calculateSum(10, 20);
+        float fResult = calculateAverage(5.5, 7.8);
+
+        /* Это блочный комментарий,
+           который занимает несколько строк
+           и должен быть проигнорирован */
+
+        // Строчный комментарий до конца строки
+        System.out.println("Программа завершена"); // еще один комментарий
+    }
+
+    // Определение функции
+    static int calculateSum(int x, int y) {
+        int sum = x + y;
+        return sum;
+    }
+
+    // Функция с другим типом
+    static float calculateAverage(float a, float b) {
+        float avg = (a + b) / 2.0f;
+        return avg;
+    }
+
+    // Функция с массивом в параметрах
+    static int sumArray(int[] arr, int size) {
+        int total = 0;
+        int i = 0;
+        while (i < size) {
+            total = total + arr[i];
+            i = i + 1;
+        }
+        return total;
+    }
+
+    // Функция с вложенными вызовами
+    static int complexCalc(int a, int b, int c) {
+        return calculateSum(a, b) * c - calculateSum(b, c);
+    }
+}
